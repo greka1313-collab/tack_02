@@ -7,7 +7,7 @@ class Mentor:
 class Lecturer(Mentor):
     def __init__(self, name, surname):
         super().__init__(name, surname)
-        self.grades = {}          # оценки за лекции от студентов
+        self.grades = {}          
 
 class Reviewer(Mentor):
     def rate_hw(self, student, course, grade):
@@ -26,8 +26,8 @@ class Student:
         self.gender = gender
         self.finished_courses = []
         self.courses_in_progress = []
-        self.grades = {}          # оценки за домашние задания от Reviewer
-
+        self.grades = {}          
+        
     def rate_lecture(self, lecturer, course, grade):
         if isinstance(lecturer, Lecturer) and course in self.courses_in_progress and course in lecturer.courses_attached:
             if course in lecturer.grades:
